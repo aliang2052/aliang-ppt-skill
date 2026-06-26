@@ -1,0 +1,336 @@
+<!--
+═══ aliang-ppt 模板 02 · 现代生活志 Kinfolk ═══
+气质: 生活美学杂志——米白、轻盈衬线、大留白、图片驱动、赭石点缀
+适用: 生活方式 / 慢分享 / 图片多的内容 / 小而美的品牌
+锁死配色(禁改): 纸#FAF8F2 墨#2A2722 赭石#A8772E 灰绿#7C8A6F 线#E4DECF
+字体: Spectral + Noto Serif SC(标题) / Archivo + Noto Sans SC(标签)
+八件套: 封面.st-b.cover(左文右图) / 目录.st-b.toc / 章节.st-b.section(居中) / 内容.st-b.content(三栏带图)
+        数据.st-b.data(四列) / 金句.st-b.quote / 图表.st-b.chart / 尾页.st-b.closing
+契约: --accent 主色 · --paper 背景 · --ink/--muted 文字 · --d 密度(留白缩放)
+使用: 复制整份文件 → 替换全部示意内容(咖啡课为占位) → deck-stage.js 拷到同目录
+     → </body> 前注入 assets/tweaks-panel.html
+-->
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>现代生活志 Kinfolk · aliang-ppt 模板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html,body{height:100%}
+
+body{background:#0e0e0f;font-family:"Noto Sans SC",sans-serif}
+
+deck-stage:not(:defined){visibility:hidden}
+
+
+/* ====== 通用版式骨架 ====== */
+.frame{position:absolute;inset:0;overflow:hidden}
+
+.ph{position:relative;background:
+  linear-gradient(135deg,rgba(0,0,0,.04),rgba(0,0,0,.09)),
+  repeating-linear-gradient(45deg,transparent 0 22px,rgba(0,0,0,.025) 22px 44px);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+.ph::after{content:"图片占位 · IMAGE";font-family:"Archivo",sans-serif;font-size:18px;letter-spacing:.28em;
+  color:rgba(0,0,0,.32);text-transform:uppercase;font-weight:600}
+
+.ph.dark::after{color:rgba(255,255,255,.4)}
+
+
+/* ============================================================
+   风格 B — 现代生活志 (Kinfolk / Monocle)
+   米白 / 赭石 / 无衬线标签 + 衬线正文 / 网格 / 极简
+   ============================================================ */
+.st-b{
+  --paper:#FAF8F2;--ink:#2A2722;--accent:#A8772E;--soft:#7C8A6F;--muted:#9A9387;--rule:#E4DECF;
+  --serif:"Spectral","Noto Serif SC",serif;
+  --serifcn:"Noto Serif SC",serif;
+  --sans:"Archivo","Noto Sans SC",sans-serif;
+  background:var(--paper);color:var(--ink);
+}
+
+.st-b .frame{padding:calc(104px*var(--d,1)) calc(130px*var(--d,1))}
+
+.st-b .label{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+
+.st-b .pg{position:absolute;right:130px;bottom:64px;font-family:var(--sans);font-size:16px;letter-spacing:.22em;color:var(--muted)}
+
+.st-b .tl{position:absolute;left:130px;bottom:64px;font-family:var(--sans);font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+
+/* B-封面 */
+.st-b.cover .frame{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:stretch}
+
+.st-b.cover .c-text{display:flex;flex-direction:column;justify-content:center}
+
+.st-b.cover .kicker{font-family:var(--sans);font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:40px}
+
+.st-b.cover h1{font-family:var(--serifcn);font-weight:500;font-size:130px;line-height:1.04;letter-spacing:-.01em}
+
+.st-b.cover .sub{font-family:var(--serif);font-size:34px;font-style:italic;color:var(--muted);margin-top:36px;line-height:1.45;max-width:20ch}
+
+.st-b.cover .meta{margin-top:auto;font-family:var(--sans);font-size:18px;letter-spacing:.04em;color:var(--ink);display:flex;gap:14px;align-items:center}
+
+.st-b.cover .meta .sep{color:var(--rule)}
+
+.st-b.cover .ph{border-radius:0}
+
+
+/* B-目录 */
+.st-b.toc .frame{display:flex;flex-direction:column}
+
+.st-b.toc .toc-head{font-family:var(--serifcn);font-weight:500;font-size:72px;margin:30px 0 50px}
+
+.st-b.toc .toc-list{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+.st-b.toc .toc-row{display:grid;grid-template-columns:90px 1fr auto;align-items:baseline;gap:40px;
+  padding:28px 0;border-bottom:1px solid var(--rule)}
+
+.st-b.toc .toc-row:first-child{border-top:1px solid var(--rule)}
+
+.st-b.toc .toc-no{font-family:var(--sans);font-weight:700;font-size:24px;color:var(--accent)}
+
+.st-b.toc .toc-t{font-family:var(--serifcn);font-weight:500;font-size:36px}
+
+.st-b.toc .toc-d{font-family:var(--sans);font-size:18px;color:var(--muted);text-align:right}
+
+
+/* B-章节 */
+.st-b.section .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+
+.st-b.section .s-no{font-family:var(--sans);font-weight:700;font-size:26px;letter-spacing:.3em;color:var(--accent);margin-bottom:40px}
+
+.st-b.section .s-rule{width:64px;height:2px;background:var(--ink);margin-bottom:46px}
+
+.st-b.section .s-t{font-family:var(--serifcn);font-weight:500;font-size:120px;line-height:1.05}
+
+.st-b.section .s-lead{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--muted);margin-top:34px;max-width:28ch}
+
+
+/* B-内容 */
+.st-b.content .frame{display:flex;flex-direction:column}
+
+.st-b.content .c-title{font-family:var(--serifcn);font-weight:500;font-size:76px;margin:26px 0 50px}
+
+.st-b.content .c-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:64px;align-content:center}
+
+.st-b.content .c-col .ph{height:240px;margin-bottom:30px}
+
+.st-b.content .c-col .cn{font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:.06em;color:var(--accent);margin-bottom:14px}
+
+.st-b.content .c-col h4{font-family:var(--serifcn);font-weight:600;font-size:34px;margin-bottom:16px}
+
+.st-b.content .c-col p{font-family:var(--serif);font-size:23px;line-height:1.6;color:var(--muted)}
+
+
+/* B-数据 */
+.st-b.data .frame{display:flex;flex-direction:column}
+
+.st-b.data .d-title{font-family:var(--serifcn);font-weight:500;font-size:72px;margin:26px 0 10px}
+
+.st-b.data .d-sub{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--muted);margin-bottom:40px}
+
+.st-b.data .d-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+
+.st-b.data .d-cell{padding:0 40px;border-left:1px solid var(--rule)}
+
+.st-b.data .d-cell:first-child{border-left:none;padding-left:0}
+
+.st-b.data .d-num{font-family:var(--serifcn);font-weight:500;font-size:96px;line-height:.92;letter-spacing:-.02em}
+
+.st-b.data .d-num em{font-style:normal;font-size:.4em;color:var(--accent);font-family:var(--sans);font-weight:700}
+
+.st-b.data .d-lab{font-family:var(--sans);font-size:18px;color:var(--muted);margin-top:18px;line-height:1.5}
+
+
+/* B-金句 */
+.st-b.quote .frame{display:flex;flex-direction:column;justify-content:center;max-width:none}
+
+.st-b.quote .label{margin-bottom:46px}
+
+.st-b.quote blockquote{font-family:var(--serifcn);font-weight:400;font-size:90px;line-height:1.34;max-width:18ch}
+
+.st-b.quote blockquote em{font-family:var(--serif);font-style:italic;color:var(--accent)}
+
+.st-b.quote cite{font-family:var(--sans);font-style:normal;font-size:19px;letter-spacing:.06em;color:var(--muted);margin-top:50px;display:block}
+
+
+/* B-图表对比 */
+.st-b.chart .frame{display:flex;flex-direction:column}
+
+.st-b.chart .ch-title{font-family:var(--serifcn);font-weight:500;font-size:70px;margin:26px 0 6px}
+
+.st-b.chart .ch-sub{font-family:var(--serif);font-style:italic;font-size:25px;color:var(--muted);margin-bottom:46px}
+
+.st-b.chart .ch-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px}
+
+.st-b.chart .legend{display:flex;gap:44px;font-family:var(--sans);font-size:19px;font-weight:600}
+
+.st-b.chart .legend span{display:flex;align-items:center;gap:12px}
+
+.st-b.chart .legend .dot{width:16px;height:16px;border-radius:50%}
+
+.st-b.chart .grp{display:flex;flex-direction:column;gap:14px}
+
+.st-b.chart .grp .gl{font-family:var(--serifcn);font-weight:500;font-size:26px}
+
+.st-b.chart .gbars{display:flex;flex-direction:column;gap:10px}
+
+.st-b.chart .gbar{display:flex;align-items:center;gap:18px}
+
+.st-b.chart .gbar .track{flex:1;height:26px;background:var(--rule)}
+
+.st-b.chart .gbar .fill{height:100%}
+
+.st-b.chart .gbar .gv{font-family:var(--sans);font-size:18px;color:var(--muted);width:90px;flex:none}
+
+
+/* B-尾页 */
+.st-b.closing .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+
+.st-b.closing .label{margin-bottom:44px}
+
+.st-b.closing h2{font-family:var(--serifcn);font-weight:500;font-size:124px;line-height:1.05}
+
+.st-b.closing h2 em{font-family:var(--serif);font-style:italic;color:var(--accent)}
+
+.st-b.closing .end-sub{font-family:var(--serif);font-size:30px;color:var(--muted);margin-top:34px}
+
+.st-b.closing .end-meta{margin-top:64px;display:flex;gap:60px;font-family:var(--sans);font-size:19px;letter-spacing:.04em;color:var(--ink)}
+
+.st-b.closing .end-meta .sep{color:var(--rule)}
+
+
+/* style-divider 小标识：每套首页角标 */
+.style-badge{position:absolute;top:54px;right:120px;font-family:"Archivo",sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;padding:8px 16px;border:1.5px solid currentColor;border-radius:999px;opacity:.55}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<section class="st-b cover" data-label="B·封面">
+    <div class="frame">
+      <div class="c-text">
+        <div class="kicker">B — 现代生活志 / Kinfolk</div>
+        <h1>咖啡品鉴<br>入门课</h1>
+        <p class="sub">从一杯黑咖啡，喝懂风味的语言。</p>
+        <div class="meta"><span>咖啡品鉴入门</span><span class="sep">·</span><span>第一辑</span><span class="sep">·</span><span>阿亮 / 风味实验室</span></div>
+      </div>
+      <div class="ph"></div>
+    </div>
+  </section>
+
+<section class="st-b toc" data-label="B·目录">
+    <div class="frame">
+      <div class="label">Contents · 目录</div>
+      <h2 class="toc-head">本辑六课</h2>
+      <div class="toc-list">
+        <div class="toc-row"><span class="toc-no">01</span><span class="toc-t">认识风味轮</span><span class="toc-d">风味从哪里来</span></div>
+        <div class="toc-row"><span class="toc-no">02</span><span class="toc-t">烘焙度的影响</span><span class="toc-d">浅烘到深烘</span></div>
+        <div class="toc-row"><span class="toc-no">03</span><span class="toc-t">研磨与萃取</span><span class="toc-d">粗细的学问</span></div>
+        <div class="toc-row"><span class="toc-no">04</span><span class="toc-t">水温与比例</span><span class="toc-d">三个关键参数</span></div>
+        <div class="toc-row"><span class="toc-no">05</span><span class="toc-t">杯测方法</span><span class="toc-d">专业的品鉴流程</span></div>
+        <div class="toc-row"><span class="toc-no">06</span><span class="toc-t">描述你的风味</span><span class="toc-d">把感受变成词</span></div>
+      </div>
+    </div>
+    <div class="tl">咖啡品鉴入门</div><div class="pg">02</div>
+  </section>
+
+<section class="st-b section" data-label="B·章节">
+    <div class="frame">
+      <div class="s-no">Chapter 01</div>
+      <div class="s-rule"></div>
+      <h3 class="s-t">风味的来源</h3>
+      <p class="s-lead">同一颗豆子，为什么能尝出花香、果酸和坚果？</p>
+    </div>
+    <div class="tl">咖啡品鉴入门</div><div class="pg">03</div>
+  </section>
+
+<section class="st-b content" data-label="B·内容">
+    <div class="frame">
+      <div class="label">第一课 · 风味的来源</div>
+      <h3 class="c-title">风味从哪里来</h3>
+      <div class="c-grid">
+        <div class="c-col"><div class="ph"></div><div class="cn">01 · 产地</div><h4>产地与品种</h4><p>海拔、纬度与树种，奠定酸质和香气的基调。</p></div>
+        <div class="c-col"><div class="ph"></div><div class="cn">02 · 处理</div><h4>处理法</h4><p>水洗明亮，日晒果香浓郁，蜜处理介于两者之间。</p></div>
+        <div class="c-col"><div class="ph"></div><div class="cn">03 · 烘焙</div><h4>烘焙度</h4><p>从浅到深，把生豆的潜力转译成可品尝的味道。</p></div>
+      </div>
+    </div>
+    <div class="tl">咖啡品鉴入门</div><div class="pg">04</div>
+  </section>
+
+<section class="st-b data" data-label="B·数据">
+    <div class="frame">
+      <div class="label">Numbers · 手冲黄金参数</div>
+      <h3 class="d-title">记住这四个数字</h3>
+      <p class="d-sub">把它们贴在你的磨豆机旁边。</p>
+      <div class="d-grid">
+        <div class="d-cell"><div class="d-num">92–96<em>°C</em></div><div class="d-lab">水温<br>过热发苦，过低发酸</div></div>
+        <div class="d-cell"><div class="d-num">1:15</div><div class="d-lab">粉水比<br>15 克粉配 225 克水</div></div>
+        <div class="d-cell"><div class="d-num">18–22<em>%</em></div><div class="d-lab">萃取率<br>风味平衡的区间</div></div>
+        <div class="d-cell"><div class="d-num">2:30</div><div class="d-lab">总时长（分钟）<br>一杯手冲的节奏</div></div>
+      </div>
+    </div>
+    <div class="tl">数据 · SCA 标准</div><div class="pg">05</div>
+  </section>
+
+<section class="st-b quote" data-label="B·金句">
+    <div class="frame">
+      <div class="label">One Line · 本课金句</div>
+      <blockquote>好咖啡不是<em>苦</em>的，<br>而是<em>有层次</em>的。</blockquote>
+      <cite>—— 风味实验室 · 第一课</cite>
+    </div>
+    <div class="tl">咖啡品鉴入门</div><div class="pg">06</div>
+  </section>
+
+<section class="st-b chart" data-label="B·图表">
+    <div class="frame">
+      <div class="label">Compare · 浅烘 vs 深烘</div>
+      <h3 class="ch-title">烘焙度怎么选</h3>
+      <p class="ch-sub">同一支豆子，两种烘焙度的风味取向。</p>
+      <div class="ch-wrap">
+        <div class="legend">
+          <span><span class="dot" style="background:var(--accent)"></span>浅烘 Light</span>
+          <span><span class="dot" style="background:var(--soft)"></span>深烘 Dark</span>
+        </div>
+        <div class="grp"><div class="gl">酸质</div><div class="gbars">
+          <div class="gbar"><div class="track"><div class="fill" style="width:88%;background:var(--accent)"></div></div><div class="gv">浅烘 · 高</div></div>
+          <div class="gbar"><div class="track"><div class="fill" style="width:28%;background:var(--soft)"></div></div><div class="gv">深烘 · 低</div></div>
+        </div></div>
+        <div class="grp"><div class="gl">醇厚度</div><div class="gbars">
+          <div class="gbar"><div class="track"><div class="fill" style="width:38%;background:var(--accent)"></div></div><div class="gv">浅烘 · 轻</div></div>
+          <div class="gbar"><div class="track"><div class="fill" style="width:86%;background:var(--soft)"></div></div><div class="gv">深烘 · 重</div></div>
+        </div></div>
+        <div class="grp"><div class="gl">花果香</div><div class="gbars">
+          <div class="gbar"><div class="track"><div class="fill" style="width:82%;background:var(--accent)"></div></div><div class="gv">浅烘 · 明显</div></div>
+          <div class="gbar"><div class="track"><div class="fill" style="width:30%;background:var(--soft)"></div></div><div class="gv">深烘 · 弱</div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="tl">咖啡品鉴入门</div><div class="pg">07</div>
+  </section>
+
+<section class="st-b closing" data-label="B·尾页">
+    <div class="frame">
+      <div class="label">Thank You</div>
+      <h2>去冲一杯<br><em>属于你的</em>咖啡。</h2>
+      <p class="end-sub">下一辑，我们聊聊如何挑选一支适合自己的豆子。</p>
+      <div class="end-meta"><span>阿亮 / 风味实验室</span><span class="sep">·</span><span>joynik34@gmail.com</span></div>
+    </div>
+    <div class="tl">咖啡品鉴入门</div><div class="pg">08</div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+</body>
+</html>

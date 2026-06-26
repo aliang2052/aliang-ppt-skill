@@ -1,0 +1,249 @@
+<!--
+═══ aliang-ppt 模板 04 · 极简白 Keynote ═══
+气质: Apple 发布会——纯白、超大留白、单焦点、克制单色
+适用: 通用商务 / 产品演示 / 任何"不知道选什么就选它"的场合
+锁死配色(禁改): 白#FFFFFF 墨#1D1D1F 蓝#0066CC 灰#86868B 面#F5F5F7
+字体: Noto Sans SC(中文) + Archivo(拉丁/数字)
+八件套: 封面.kn.cover / 目录.kn.toc / 章节.kn.section / 内容.kn.content(三栏)
+        数据.kn.data(巨数) / 金句.kn.quote / 图表.kn.chart / 尾页.kn.closing(胶囊按钮)
+契约: --accent 主色 · --paper 背景 · --ink/--muted/--faint 文字 · --surface 色块 · --d 密度
+使用: 复制整份文件 → 替换全部示意内容(咖啡课为占位) → deck-stage.js 拷到同目录
+     → </body> 前注入 assets/tweaks-panel.html
+-->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极简白 Keynote · 八件套模板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0e0e0f;font-family:"Noto Sans SC",sans-serif}
+deck-stage:not(:defined){visibility:hidden}
+
+/* ====== 极简白 Keynote · 锁死配色 ======
+   纸白 #FFFFFF / 墨黑 #1D1D1F / 次级 #86868B / 强调蓝 #0066CC / 细线 #E5E5E7
+   字体：Noto Sans SC（中文主力）+ Archivo（拉丁/数字）
+   美学参照：Apple Keynote — 超大留白、单焦点、克制用色
+   ============================================== */
+.kn{
+  --paper:#FFFFFF;--ink:#1D1D1F;--muted:#86868B;--faint:#C7C7CC;
+  --accent:#0066CC;--hair:#E5E5E7;--surface:#F5F5F7;
+  --cn:"Noto Sans SC",sans-serif;--lat:"Archivo",sans-serif;
+  background:var(--paper);color:var(--ink);
+}
+.kn .frame{position:absolute;inset:0;padding:calc(110px*var(--d,1)) calc(130px*var(--d,1));overflow:hidden}
+.kn .eye{font-family:var(--lat);font-size:20px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.kn .tl{position:absolute;left:130px;bottom:64px;font-family:var(--lat);font-size:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.kn .pg{position:absolute;right:130px;bottom:64px;font-family:var(--lat);font-size:16px;font-weight:600;letter-spacing:.1em;color:var(--faint)}
+.kn .ph{background:var(--surface);display:flex;align-items:center;justify-content:center;border-radius:18px}
+.kn .ph::after{content:"图片占位 · IMAGE";font-family:var(--lat);font-size:17px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+
+/* 封面 */
+.kn.cover .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kn.cover .eye{margin-bottom:46px}
+.kn.cover h1{font-family:var(--cn);font-weight:900;font-size:182px;line-height:1.0;letter-spacing:-.03em}
+.kn.cover h1 .a{color:var(--accent)}
+.kn.cover .sub{font-family:var(--cn);font-weight:300;font-size:42px;color:var(--muted);margin-top:40px;letter-spacing:.01em}
+.kn.cover .meta{margin-top:80px;font-family:var(--lat);font-size:19px;font-weight:500;letter-spacing:.04em;color:var(--faint);display:flex;gap:18px;align-items:center}
+.kn.cover .meta .d{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+
+/* 目录 */
+.kn.toc .frame{display:flex;flex-direction:column;justify-content:center}
+.kn.toc .eye{margin-bottom:18px}
+.kn.toc h2{font-family:var(--cn);font-weight:900;font-size:96px;letter-spacing:-.02em;margin-bottom:60px}
+.kn.toc .list{display:grid;grid-template-columns:1fr 1fr;column-gap:120px;row-gap:0}
+.kn.toc .row{display:flex;align-items:baseline;gap:32px;padding:30px 0;border-bottom:1px solid var(--hair)}
+.kn.toc .n{font-family:var(--lat);font-weight:700;font-size:30px;color:var(--accent);width:54px;flex:none}
+.kn.toc .t{font-family:var(--cn);font-weight:500;font-size:38px}
+
+/* 章节 */
+.kn.section .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kn.section .big{font-family:var(--lat);font-weight:900;font-size:320px;line-height:.85;color:var(--accent);letter-spacing:-.04em}
+.kn.section h3{font-family:var(--cn);font-weight:900;font-size:108px;letter-spacing:-.02em;margin-top:20px}
+.kn.section .lead{font-family:var(--cn);font-weight:300;font-size:34px;color:var(--muted);margin-top:30px;max-width:24ch}
+
+/* 内容 */
+.kn.content .frame{display:flex;flex-direction:column;justify-content:center}
+.kn.content .eye{margin-bottom:18px}
+.kn.content h3{font-family:var(--cn);font-weight:900;font-size:84px;letter-spacing:-.02em;margin-bottom:70px}
+.kn.content .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
+.kn.content .col .ic{width:60px;height:60px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:center;
+  font-family:var(--lat);font-weight:800;font-size:26px;color:var(--accent);margin-bottom:28px}
+.kn.content .col h4{font-family:var(--cn);font-weight:700;font-size:38px;margin-bottom:18px}
+.kn.content .col p{font-family:var(--cn);font-weight:300;font-size:25px;line-height:1.65;color:var(--muted)}
+
+/* 数据 */
+.kn.data .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kn.data .eye{margin-bottom:40px}
+.kn.data .hero{font-family:var(--lat);font-weight:900;font-size:380px;line-height:.82;letter-spacing:-.05em;color:var(--ink)}
+.kn.data .hero .u{font-size:.3em;color:var(--accent);font-weight:700}
+.kn.data .cap{font-family:var(--cn);font-weight:400;font-size:40px;color:var(--muted);margin-top:40px}
+.kn.data .cap b{color:var(--ink);font-weight:700}
+.kn.data .row{display:flex;gap:80px;margin-top:70px}
+.kn.data .row .it{display:flex;flex-direction:column;gap:10px}
+.kn.data .row .v{font-family:var(--lat);font-weight:800;font-size:64px;color:var(--ink)}
+.kn.data .row .v em{font-style:normal;font-size:.4em;color:var(--accent)}
+.kn.data .row .k{font-family:var(--cn);font-weight:400;font-size:21px;color:var(--muted)}
+
+/* 引用 */
+.kn.quote .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(110px*var(--d,1)) calc(220px*var(--d,1))}
+.kn.quote blockquote{font-family:var(--cn);font-weight:500;font-size:90px;line-height:1.35;letter-spacing:-.01em}
+.kn.quote blockquote .a{color:var(--accent)}
+.kn.quote cite{font-family:var(--lat);font-style:normal;font-size:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:60px}
+
+/* 图表对比 */
+.kn.chart .frame{display:flex;flex-direction:column;justify-content:center}
+.kn.chart .eye{margin-bottom:18px}
+.kn.chart h3{font-family:var(--cn);font-weight:900;font-size:78px;letter-spacing:-.02em;margin-bottom:14px}
+.kn.chart .sub{font-family:var(--cn);font-weight:300;font-size:28px;color:var(--muted);margin-bottom:60px}
+.kn.chart .legend{display:flex;gap:48px;font-family:var(--cn);font-weight:500;font-size:22px;margin-bottom:44px}
+.kn.chart .legend span{display:flex;align-items:center;gap:14px}
+.kn.chart .legend .d{width:18px;height:18px;border-radius:50%}
+.kn.chart .grp{display:flex;align-items:center;gap:30px;margin-bottom:26px}
+.kn.chart .grp .gl{font-family:var(--cn);font-weight:600;font-size:28px;width:140px;flex:none}
+.kn.chart .gbars{flex:1;display:flex;flex-direction:column;gap:12px}
+.kn.chart .gbar{display:flex;align-items:center;gap:22px}
+.kn.chart .track{flex:1;height:28px;background:var(--surface);border-radius:14px;overflow:hidden}
+.kn.chart .fill{height:100%;border-radius:14px}
+.kn.chart .gv{font-family:var(--lat);font-weight:700;font-size:22px;color:var(--muted);width:80px;flex:none}
+
+/* 尾页 */
+.kn.closing .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kn.closing .eye{margin-bottom:44px}
+.kn.closing h2{font-family:var(--cn);font-weight:900;font-size:150px;line-height:1.02;letter-spacing:-.03em}
+.kn.closing h2 .a{color:var(--accent)}
+.kn.closing .btn{margin-top:64px;display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:#fff;
+  font-family:var(--cn);font-weight:500;font-size:32px;padding:24px 52px;border-radius:999px}
+.kn.closing .btn .ar{font-family:var(--lat)}
+.kn.closing .meta{margin-top:54px;font-family:var(--lat);font-size:19px;font-weight:500;letter-spacing:.04em;color:var(--faint);display:flex;gap:18px;align-items:center}
+.kn.closing .meta .d{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.kn.closing .btn{background:var(--accent)}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 封面 -->
+  <section class="kn cover" data-label="封面">
+    <div class="frame">
+      <div class="eye">咖啡品鉴入门 · 第一辑</div>
+      <h1>咖啡<span class="a">品鉴</span>入门</h1>
+      <p class="sub">从一杯黑咖啡，喝懂风味的语言。</p>
+      <div class="meta"><span>阿亮 / 风味实验室</span><span class="d"></span><span>2025</span></div>
+    </div>
+    <div class="tl">极简白 Keynote</div>
+  </section>
+
+  <!-- 2 目录 -->
+  <section class="kn toc" data-label="目录">
+    <div class="frame">
+      <div class="eye">Contents</div>
+      <h2>本辑六课</h2>
+      <div class="list">
+        <div class="row"><span class="n">01</span><span class="t">认识风味轮</span></div>
+        <div class="row"><span class="n">02</span><span class="t">烘焙度的影响</span></div>
+        <div class="row"><span class="n">03</span><span class="t">研磨与萃取</span></div>
+        <div class="row"><span class="n">04</span><span class="t">水温与比例</span></div>
+        <div class="row"><span class="n">05</span><span class="t">杯测方法</span></div>
+        <div class="row"><span class="n">06</span><span class="t">描述你的风味</span></div>
+      </div>
+    </div>
+    <div class="tl">极简白 Keynote</div><div class="pg">02</div>
+  </section>
+
+  <!-- 3 章节 -->
+  <section class="kn section" data-label="章节">
+    <div class="frame">
+      <div class="big">01</div>
+      <h3>风味的来源</h3>
+      <p class="lead">同一颗豆子，为什么能尝出花香、果酸和坚果？</p>
+    </div>
+    <div class="tl">极简白 Keynote</div><div class="pg">03</div>
+  </section>
+
+  <!-- 4 内容 -->
+  <section class="kn content" data-label="内容">
+    <div class="frame">
+      <div class="eye">第一课 · 风味的来源</div>
+      <h3>风味从哪里来</h3>
+      <div class="cols">
+        <div class="col"><div class="ic">01</div><h4>产地与品种</h4><p>海拔、纬度与树种，奠定酸质和香气的基调。</p></div>
+        <div class="col"><div class="ic">02</div><h4>处理法</h4><p>水洗明亮，日晒果香浓郁，蜜处理介于两者之间。</p></div>
+        <div class="col"><div class="ic">03</div><h4>烘焙度</h4><p>从浅到深，把生豆潜力转译成可品尝的味道。</p></div>
+      </div>
+    </div>
+    <div class="tl">极简白 Keynote</div><div class="pg">04</div>
+  </section>
+
+  <!-- 5 数据 -->
+  <section class="kn data" data-label="数据">
+    <div class="frame">
+      <div class="eye">手冲黄金参数</div>
+      <div class="hero">1:15</div>
+      <p class="cap">理想<b>粉水比</b> · 15 克咖啡粉配 225 克水</p>
+      <div class="row">
+        <div class="it"><span class="v">92–96<em>°C</em></span><span class="k">水温</span></div>
+        <div class="it"><span class="v">18–22<em>%</em></span><span class="k">萃取率</span></div>
+        <div class="it"><span class="v">2:30</span><span class="k">总时长（分钟）</span></div>
+      </div>
+    </div>
+    <div class="tl">数据 · SCA 标准</div><div class="pg">05</div>
+  </section>
+
+  <!-- 6 引用 -->
+  <section class="kn quote" data-label="引用">
+    <div class="frame">
+      <blockquote>好咖啡不是<span class="a">苦</span>的，<br>而是<span class="a">有层次</span>的。</blockquote>
+      <cite>风味实验室 · 第一课</cite>
+    </div>
+    <div class="tl">极简白 Keynote</div><div class="pg">06</div>
+  </section>
+
+  <!-- 7 图表对比 -->
+  <section class="kn chart" data-label="图表">
+    <div class="frame">
+      <div class="eye">浅烘 vs 深烘</div>
+      <h3>烘焙度怎么选</h3>
+      <p class="sub">同一支豆子，两种烘焙度的风味取向。</p>
+      <div class="legend">
+        <span><span class="d" style="background:var(--accent)"></span>浅烘 Light</span>
+        <span><span class="d" style="background:var(--faint)"></span>深烘 Dark</span>
+      </div>
+      <div class="grp"><div class="gl">酸质</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:88%;background:var(--accent)"></div></div><div class="gv">高</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:28%;background:var(--faint)"></div></div><div class="gv">低</div></div>
+      </div></div>
+      <div class="grp"><div class="gl">醇厚度</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:38%;background:var(--accent)"></div></div><div class="gv">轻</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:86%;background:var(--faint)"></div></div><div class="gv">重</div></div>
+      </div></div>
+      <div class="grp"><div class="gl">花果香</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:82%;background:var(--accent)"></div></div><div class="gv">明显</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:30%;background:var(--faint)"></div></div><div class="gv">弱</div></div>
+      </div></div>
+    </div>
+    <div class="tl">极简白 Keynote</div><div class="pg">07</div>
+  </section>
+
+  <!-- 8 尾页 -->
+  <section class="kn closing" data-label="尾页">
+    <div class="frame">
+      <div class="eye">下一杯，从手冲开始</div>
+      <h2>去冲一杯<br><span class="a">属于你的</span>咖啡</h2>
+      <div class="btn">开始第一杯 <span class="ar">→</span></div>
+      <div class="meta"><span>阿亮 / 风味实验室</span><span class="d"></span><span>joynik34@gmail.com</span></div>
+    </div>
+    <div class="tl">极简白 Keynote</div><div class="pg">08</div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!-- ============================================================
+     aliang-ppt-skill · 交互控制面板（调色 + 密度）
+     用法：把本文件整段（<style> + 按钮 + 面板 + <script>）粘到
+           生成的 deck HTML 的 </body> 之前即可，无需改动。
+     依赖（CSS 变量契约 —— 模板必须遵守）：
+       每张幻灯片根元素（deck-stage 的直接子 <section>）上定义：
+         --accent  主色/强调色
+         --paper   背景色
+         --ink     主文字   --muted 次文字   --faint 弱文字
+         --hair    分隔线   --surface 浅色块
+       .frame 等留白用 calc(BASE * var(--d,1))，BASE 为基准 px。
+     面板会：① 自动读取首张幻灯片的默认 --accent / --paper 作为默认值
+            ② 改主色 → 写 --accent
+            ③ 改背景 → 写 --paper，并按背景明暗自动翻转 --ink/--muted/--faint/--hair/--surface
+            ④ 改密度 → 写 --d（简洁 1.15 / 标准 1 / 满格 0.8）
+     ============================================================ -->
+<style>
+#tw-toggle{position:fixed;top:18px;right:18px;z-index:9999;font-family:system-ui,"Noto Sans SC",sans-serif;font-weight:700;
+  font-size:14px;letter-spacing:.04em;color:#fff;background:#1D1D1F;border:none;border-radius:999px;
+  padding:11px 20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#tw-panel{position:fixed;top:64px;right:18px;z-index:9999;width:272px;background:#fff;border:1px solid #E5E5E7;
+  border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.22);font-family:system-ui,"Noto Sans SC",sans-serif;color:#1D1D1F}
+#tw-panel[hidden]{display:none}
+#tw-panel .tw-h{font-size:12px;font-weight:700;letter-spacing:.06em;color:#86868B;text-transform:uppercase;margin-bottom:14px}
+#tw-panel .tw-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#tw-panel .tw-row label{font-size:15px;font-weight:500;width:36px}
+#tw-panel input[type=color]{width:46px;height:34px;border:1px solid #E5E5E7;border-radius:8px;padding:0;background:none;cursor:pointer}
+#tw-panel .tw-hex{font-family:ui-monospace,monospace;font-size:13px;font-weight:600;color:#86868B}
+#tw-panel .tw-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+#tw-panel .tw-sw button{aspect-ratio:1;border:2px solid #fff;border-radius:8px;cursor:pointer;box-shadow:0 0 0 1px #E5E5E7;transition:transform .15s}
+#tw-panel .tw-sw button:hover{transform:scale(1.12)}
+#tw-panel .tw-den{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+#tw-panel .tw-den button{font-family:inherit;font-size:14px;font-weight:500;color:#1D1D1F;background:#F5F5F7;border:1px solid #E5E5E7;border-radius:9px;padding:9px 0;cursor:pointer}
+#tw-panel .tw-den button.on{background:#1D1D1F;color:#fff;border-color:#1D1D1F}
+#tw-panel #tw-reset{width:100%;font-family:inherit;font-size:14px;font-weight:500;color:#1D1D1F;background:#F5F5F7;border:none;border-radius:10px;padding:11px;cursor:pointer}
+#tw-panel #tw-reset:hover{background:#ECECEE}
+</style>
+<button id="tw-toggle">🎨 调色</button>
+<div id="tw-panel" hidden>
+  <div class="tw-h">主色 · 强调色</div>
+  <div class="tw-row"><label>主色</label><input type="color" id="tw-color"><span class="tw-hex" id="tw-hex"></span></div>
+  <div class="tw-sw" id="tw-sw-a">
+    <button data-c="#0066CC" style="background:#0066CC"></button>
+    <button data-c="#E2452B" style="background:#E2452B"></button>
+    <button data-c="#1F9D55" style="background:#1F9D55"></button>
+    <button data-c="#7C5CFF" style="background:#7C5CFF"></button>
+    <button data-c="#F25C05" style="background:#F25C05"></button>
+    <button data-c="#111111" style="background:#111111"></button>
+  </div>
+  <div class="tw-h">背景色 · 文字自动适配</div>
+  <div class="tw-row"><label>背景</label><input type="color" id="tw-bg"><span class="tw-hex" id="tw-bghex"></span></div>
+  <div class="tw-sw" id="tw-sw-bg">
+    <button data-c="#FFFFFF" style="background:#FFFFFF"></button>
+    <button data-c="#F6F1E7" style="background:#F6F1E7"></button>
+    <button data-c="#EEF1F4" style="background:#EEF1F4"></button>
+    <button data-c="#14161A" style="background:#14161A"></button>
+    <button data-c="#0E1B2E" style="background:#0E1B2E"></button>
+    <button data-c="#1E1A17" style="background:#1E1A17"></button>
+  </div>
+  <div class="tw-h">密度 · 留白</div>
+  <div class="tw-den" id="tw-den">
+    <button data-d="1.15">简洁</button>
+    <button data-d="1" class="on">标准</button>
+    <button data-d="0.8">满格</button>
+  </div>
+  <button id="tw-reset">恢复默认</button>
+</div>
+<script>
+(function(){
+  var stage=document.querySelector("deck-stage");
+  if(!stage)return;
+  var slides=function(){return [].slice.call(stage.children);};
+  var first=slides()[0];
+  var cs=first?getComputedStyle(first):null;
+  var DEF_A=(cs&&cs.getPropertyValue("--accent").trim())||"#0066CC";
+  var DEF_BG=(cs&&cs.getPropertyValue("--paper").trim())||"#FFFFFF";
+  function hex(c){ // 规范成 #RRGGBB（color input 只认 hex）
+    c=(c||"").trim(); if(c[0]==="#"){if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return c;}
+    var m=c.match(/\d+/g); if(!m)return "#000000";
+    return "#"+m.slice(0,3).map(function(x){return ("0"+parseInt(x,10).toString(16)).slice(-2);}).join("");
+  }
+  var toggle=document.getElementById("tw-toggle"),panel=document.getElementById("tw-panel");
+  var color=document.getElementById("tw-color"),hx=document.getElementById("tw-hex");
+  var bg=document.getElementById("tw-bg"),bghx=document.getElementById("tw-bghex");
+  function applyAccent(c){slides().forEach(function(el){el.style.setProperty("--accent",c);});color.value=hex(c);hx.textContent=hex(c).toUpperCase();}
+  function lum(h){h=hex(h).replace("#","");var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (0.299*r+0.587*g+0.114*b)/255;}
+  function applyBg(c){
+    var dark=lum(c)<0.55;
+    slides().forEach(function(el){
+      el.style.setProperty("--paper",c);
+      if(dark){el.style.setProperty("--ink","#FFFFFF");el.style.setProperty("--muted","rgba(255,255,255,.64)");el.style.setProperty("--faint","rgba(255,255,255,.34)");el.style.setProperty("--hair","rgba(255,255,255,.14)");el.style.setProperty("--surface","rgba(255,255,255,.07)");}
+      else{el.style.removeProperty("--ink");el.style.removeProperty("--muted");el.style.removeProperty("--faint");el.style.removeProperty("--hair");el.style.removeProperty("--surface");}
+    });
+    bg.value=hex(c);bghx.textContent=hex(c).toUpperCase();
+  }
+  function applyDensity(d,btn){slides().forEach(function(el){el.style.setProperty("--d",d);});document.querySelectorAll("#tw-den button").forEach(function(b){b.classList.remove("on");});if(btn)btn.classList.add("on");}
+  // 初始化为模板默认
+  applyAccent(DEF_A);bg.value=hex(DEF_BG);bghx.textContent=hex(DEF_BG).toUpperCase();
+  toggle.addEventListener("click",function(){panel.hidden=!panel.hidden;});
+  color.addEventListener("input",function(e){applyAccent(e.target.value);});
+  bg.addEventListener("input",function(e){applyBg(e.target.value);});
+  document.querySelectorAll("#tw-sw-a button").forEach(function(b){b.addEventListener("click",function(){applyAccent(b.dataset.c);});});
+  document.querySelectorAll("#tw-sw-bg button").forEach(function(b){b.addEventListener("click",function(){applyBg(b.dataset.c);});});
+  document.querySelectorAll("#tw-den button").forEach(function(b){b.addEventListener("click",function(){applyDensity(b.dataset.d,b);});});
+  document.getElementById("tw-reset").addEventListener("click",function(){applyAccent(DEF_A);applyBg(DEF_BG);applyDensity("1",document.querySelector('#tw-den button[data-d="1"]'));});
+})();
+</script>

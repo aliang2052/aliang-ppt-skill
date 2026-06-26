@@ -1,0 +1,265 @@
+<!--
+═══ aliang-ppt 模板 07 · 活泼手账 Notebook ═══
+气质: 手账/便利贴——奶油底、圆角贴纸卡、虚线、轻微旋转、圆体数字
+适用: 小红书图文 / 轻松内容 / 生活分享 / 面向年轻人的课件
+锁死配色(禁改): 纸#FDF6E9 墨#43392E 珊瑚#F2724B 薄荷#3FB68F 天蓝#5B9BD6 黄#F2B33D
+字体: Noto Sans SC + Baloo 2(圆体拉丁/数字)
+八件套: 封面.nb.cover / 目录.nb.toc(贴纸) / 章节.nb.section(旋转色块大数字) / 内容.nb.content(贴纸卡)
+        数据.nb.data(彩色色块) / 金句.nb.quote(大卡片) / 图表.nb.chart(圆角条) / 尾页.nb.closing
+注: 薄荷/天蓝/黄为固定类别色,不随 --accent 联动(预期行为);emoji 是本模板风格的一部分
+契约: --accent 主色(珊瑚) · --paper 背景 · --ink/--muted 文字 · --d 密度
+使用: 复制整份文件 → 替换全部示意内容(咖啡课为占位) → deck-stage.js 拷到同目录
+     → </body> 前注入 assets/tweaks-panel.html
+-->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活泼手账 Notebook · 八件套模板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0e0e0f;font-family:"Noto Sans SC",sans-serif}
+deck-stage:not(:defined){visibility:hidden}
+
+/* ====== 活泼手账 Notebook · 锁死配色 ======
+   纸 #FDF6E9 / 墨 #43392E / 次 #8C7C68 / 卡 #FFFFFF
+   主强调 珊瑚 #F2724B / 固定类别色 薄荷 #3FB68F · 天蓝 #5B9BD6 · 暖黄 #F2B33D
+   细线 #EADFC9
+   字体：Noto Sans SC + Baloo 2(圆体拉丁/数字)
+   参照：手账 / 便利贴 — 圆角、虚线、贴纸、轻微倾斜、和纸胶带
+   ========================================== */
+.nb{
+  --paper:#FDF6E9;--ink:#43392E;--muted:#8C7C68;--card:#FFFFFF;
+  --accent:#F2724B;--mint:#3FB68F;--sky:#5B9BD6;--yellow:#F2B33D;--hair:#EADFC9;
+  --cn:"Noto Sans SC",sans-serif;--round:"Baloo 2","Noto Sans SC",cursive;
+  background:var(--paper);color:var(--ink);
+}
+.nb .frame{position:absolute;inset:0;padding:calc(96px*var(--d,1)) calc(120px*var(--d,1));overflow:hidden}
+.nb .frame::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(67,57,46,.05) 1.5px,transparent 1.5px);background-size:34px 34px}
+.nb .frame>*{position:relative;z-index:1}
+.nb .tape{position:absolute;width:150px;height:42px;background:rgba(242,179,61,.55);transform:rotate(-4deg);z-index:2}
+.nb .eye{display:inline-flex;align-items:center;gap:10px;font-family:var(--round);font-weight:700;font-size:21px;color:#fff;
+  background:var(--accent);padding:8px 20px;border-radius:999px;letter-spacing:.02em}
+.nb .tl{position:absolute;left:120px;bottom:54px;font-family:var(--round);font-weight:600;font-size:17px;color:var(--muted);z-index:1}
+.nb .pg{position:absolute;right:120px;bottom:50px;font-family:var(--round);font-weight:700;font-size:24px;color:#fff;background:var(--ink);
+  width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.nb .ph{background:#fff;border:2.5px dashed var(--hair);display:flex;align-items:center;justify-content:center;border-radius:22px}
+.nb .ph::after{content:"📷 图片占位";font-family:var(--round);font-weight:600;font-size:20px;color:var(--muted)}
+.nb .sticker{background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(67,57,46,.10);border:1px solid var(--hair)}
+
+/* 封面 */
+.nb.cover .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.nb.cover .eye{margin-bottom:36px;transform:rotate(-2deg)}
+.nb.cover h1{font-family:var(--cn);font-weight:900;font-size:166px;line-height:1.0;letter-spacing:-.02em}
+.nb.cover h1 .a{color:var(--accent);display:inline-block;transform:rotate(-3deg)}
+.nb.cover .sub{font-family:var(--cn);font-weight:500;font-size:38px;color:var(--muted);margin-top:34px}
+.nb.cover .dots{margin-top:54px;display:flex;gap:14px}
+.nb.cover .dots i{width:18px;height:18px;border-radius:50%}
+.nb.cover .meta{margin-top:46px;font-family:var(--round);font-weight:600;font-size:22px;color:var(--muted)}
+
+/* 目录 */
+.nb.toc .frame{display:flex;flex-direction:column;justify-content:center}
+.nb.toc .eye{margin-bottom:24px;align-self:flex-start}
+.nb.toc h2{font-family:var(--cn);font-weight:900;font-size:84px;margin-bottom:46px}
+.nb.toc .list{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.nb.toc .item{display:flex;align-items:center;gap:24px;padding:26px 32px;border-radius:22px}
+.nb.toc .item .n{font-family:var(--round);font-weight:800;font-size:34px;color:#fff;width:62px;height:62px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.nb.toc .item .t{font-family:var(--cn);font-weight:700;font-size:34px}
+
+/* 章节 */
+.nb.section .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.nb.section .num{font-family:var(--round);font-weight:800;font-size:200px;color:#fff;width:280px;height:280px;border-radius:60px;
+  display:flex;align-items:center;justify-content:center;background:var(--accent);transform:rotate(-3deg);
+  box-shadow:0 20px 50px rgba(242,114,75,.35);margin-bottom:40px}
+.nb.section h3{font-family:var(--cn);font-weight:900;font-size:100px}
+.nb.section .lead{font-family:var(--cn);font-weight:500;font-size:32px;color:var(--muted);margin-top:24px;max-width:26ch}
+
+/* 内容 */
+.nb.content .frame{display:flex;flex-direction:column;justify-content:center}
+.nb.content .eye{margin-bottom:24px;align-self:flex-start}
+.nb.content h3{font-family:var(--cn);font-weight:900;font-size:80px;margin-bottom:56px}
+.nb.content .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.nb.content .card{padding:42px 36px;border-radius:26px;position:relative}
+.nb.content .card .ic{width:74px;height:74px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--round);font-weight:800;font-size:34px;color:#fff;margin-bottom:26px}
+.nb.content .card h4{font-family:var(--cn);font-weight:700;font-size:38px;margin-bottom:16px}
+.nb.content .card p{font-family:var(--cn);font-weight:400;font-size:24px;line-height:1.65;color:var(--muted)}
+
+/* 数据 */
+.nb.data .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.nb.data .eye{margin-bottom:36px}
+.nb.data .hero{font-family:var(--round);font-weight:800;font-size:300px;line-height:.85;color:var(--accent)}
+.nb.data .cap{font-family:var(--cn);font-weight:500;font-size:36px;color:var(--muted);margin-top:24px}
+.nb.data .cap b{color:var(--ink);font-weight:700}
+.nb.data .row{display:flex;gap:26px;margin-top:56px}
+.nb.data .it{padding:28px 44px;border-radius:24px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.nb.data .it .v{font-family:var(--round);font-weight:800;font-size:58px;color:#fff}
+.nb.data .it .k{font-family:var(--cn);font-weight:500;font-size:20px;color:rgba(255,255,255,.85)}
+
+/* 引用 */
+.nb.quote .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(96px*var(--d,1)) calc(180px*var(--d,1))}
+.nb.quote .big-card{background:var(--card);border-radius:40px;box-shadow:0 20px 50px rgba(67,57,46,.12);border:1px solid var(--hair);
+  padding:90px 100px;position:relative}
+.nb.quote .qm{position:absolute;top:-30px;left:60px;font-family:var(--round);font-weight:800;font-size:160px;color:var(--accent);line-height:1}
+.nb.quote blockquote{font-family:var(--cn);font-weight:700;font-size:78px;line-height:1.4}
+.nb.quote blockquote .a{color:var(--accent)}
+.nb.quote cite{font-family:var(--round);font-style:normal;font-weight:600;font-size:24px;color:var(--muted);margin-top:36px;display:block}
+
+/* 图表对比 */
+.nb.chart .frame{display:flex;flex-direction:column;justify-content:center}
+.nb.chart .eye{margin-bottom:24px;align-self:flex-start}
+.nb.chart h3{font-family:var(--cn);font-weight:900;font-size:74px;margin-bottom:10px}
+.nb.chart .sub{font-family:var(--cn);font-weight:400;font-size:27px;color:var(--muted);margin-bottom:46px}
+.nb.chart .legend{display:flex;gap:40px;font-family:var(--cn);font-weight:700;font-size:22px;margin-bottom:40px}
+.nb.chart .legend span{display:flex;align-items:center;gap:12px}
+.nb.chart .legend .d{width:20px;height:20px;border-radius:8px}
+.nb.chart .grp{display:flex;align-items:center;gap:30px;margin-bottom:26px}
+.nb.chart .gl{font-family:var(--cn);font-weight:700;font-size:28px;width:140px;flex:none}
+.nb.chart .gbars{flex:1;display:flex;flex-direction:column;gap:12px}
+.nb.chart .gbar{display:flex;align-items:center;gap:22px}
+.nb.chart .track{flex:1;height:30px;background:#fff;border:1px solid var(--hair);border-radius:999px;overflow:hidden}
+.nb.chart .fill{height:100%;border-radius:999px}
+.nb.chart .gv{font-family:var(--round);font-weight:700;font-size:22px;color:var(--muted);width:70px;flex:none}
+
+/* 尾页 */
+.nb.closing .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.nb.closing .eye{margin-bottom:38px;transform:rotate(2deg)}
+.nb.closing h2{font-family:var(--cn);font-weight:900;font-size:140px;line-height:1.02}
+.nb.closing h2 .a{color:var(--accent)}
+.nb.closing .btn{margin-top:54px;font-family:var(--round);font-weight:700;font-size:32px;color:#fff;background:var(--accent);
+  padding:24px 56px;border-radius:999px;box-shadow:0 14px 34px rgba(242,114,75,.35)}
+.nb.closing .meta{margin-top:46px;font-family:var(--round);font-weight:600;font-size:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 封面 -->
+  <section class="nb cover" data-label="封面">
+    <div class="frame">
+      <div class="eye">☕ 咖啡品鉴入门 · 第一辑</div>
+      <h1>咖啡<span class="a">品鉴</span>入门</h1>
+      <p class="sub">从一杯黑咖啡，喝懂风味的语言～</p>
+      <div class="dots"><i style="background:var(--accent)"></i><i style="background:var(--mint)"></i><i style="background:var(--sky)"></i><i style="background:var(--yellow)"></i></div>
+      <div class="meta">阿亮 / 风味实验室 · 2025</div>
+    </div>
+    <div class="tl">活泼手账 Notebook</div>
+  </section>
+
+  <!-- 2 目录 -->
+  <section class="nb toc" data-label="目录">
+    <div class="frame">
+      <div class="eye">📒 本辑六课</div>
+      <h2>我们会聊这些～</h2>
+      <div class="list">
+        <div class="item sticker"><span class="n" style="background:var(--accent)">01</span><span class="t">认识风味轮</span></div>
+        <div class="item sticker"><span class="n" style="background:var(--mint)">02</span><span class="t">烘焙度的影响</span></div>
+        <div class="item sticker"><span class="n" style="background:var(--sky)">03</span><span class="t">研磨与萃取</span></div>
+        <div class="item sticker"><span class="n" style="background:var(--yellow)">04</span><span class="t">水温与比例</span></div>
+        <div class="item sticker"><span class="n" style="background:var(--accent)">05</span><span class="t">杯测方法</span></div>
+        <div class="item sticker"><span class="n" style="background:var(--mint)">06</span><span class="t">描述你的风味</span></div>
+      </div>
+    </div>
+    <div class="tl">活泼手账 Notebook</div><div class="pg">2</div>
+  </section>
+
+  <!-- 3 章节 -->
+  <section class="nb section" data-label="章节">
+    <div class="frame">
+      <div class="num">01</div>
+      <h3>风味的来源</h3>
+      <p class="lead">同一颗豆子，为什么能尝出花香、果酸和坚果？</p>
+    </div>
+    <div class="tl">活泼手账 Notebook</div><div class="pg">3</div>
+  </section>
+
+  <!-- 4 内容 -->
+  <section class="nb content" data-label="内容">
+    <div class="frame">
+      <div class="eye">🌱 第一课 · 风味的来源</div>
+      <h3>风味从哪里来？</h3>
+      <div class="cols">
+        <div class="card sticker"><div class="ic" style="background:var(--accent)">01</div><h4>产地与品种</h4><p>海拔、纬度与树种，决定酸质和香气的底色。</p></div>
+        <div class="card sticker"><div class="ic" style="background:var(--mint)">02</div><h4>处理法</h4><p>水洗干净明亮，日晒果香浓郁，蜜处理居中。</p></div>
+        <div class="card sticker"><div class="ic" style="background:var(--sky)">03</div><h4>烘焙度</h4><p>从浅到深，把生豆的潜力变成嘴里的味道。</p></div>
+      </div>
+    </div>
+    <div class="tl">活泼手账 Notebook</div><div class="pg">4</div>
+  </section>
+
+  <!-- 5 数据 -->
+  <section class="nb data" data-label="数据">
+    <div class="frame">
+      <div class="eye">⏱ 手冲黄金参数</div>
+      <div class="hero">1:15</div>
+      <p class="cap">记住这个<b>粉水比</b> · 15 克粉配 225 克水</p>
+      <div class="row">
+        <div class="it" style="background:var(--mint)"><span class="v">92–96°</span><span class="k">水温 ℃</span></div>
+        <div class="it" style="background:var(--sky)"><span class="v">18–22%</span><span class="k">萃取率</span></div>
+        <div class="it" style="background:var(--yellow)"><span class="v">2:30</span><span class="k">总时长 / 分钟</span></div>
+      </div>
+    </div>
+    <div class="tl">数据 · SCA 标准</div><div class="pg">5</div>
+  </section>
+
+  <!-- 6 引用 -->
+  <section class="nb quote" data-label="引用">
+    <div class="frame">
+      <div class="big-card">
+        <div class="qm">&ldquo;</div>
+        <blockquote>好咖啡不是<span class="a">苦</span>的，<br>是<span class="a">有层次</span>的～</blockquote>
+        <cite>—— 风味实验室 · 第一课</cite>
+      </div>
+    </div>
+    <div class="tl">活泼手账 Notebook</div><div class="pg">6</div>
+  </section>
+
+  <!-- 7 图表对比 -->
+  <section class="nb chart" data-label="图表">
+    <div class="frame">
+      <div class="eye">🔥 浅烘 vs 深烘</div>
+      <h3>烘焙度怎么选？</h3>
+      <p class="sub">同一支豆子，两种烘焙度的风味取向。</p>
+      <div class="legend">
+        <span><span class="d" style="background:var(--accent)"></span>浅烘 Light</span>
+        <span><span class="d" style="background:var(--sky)"></span>深烘 Dark</span>
+      </div>
+      <div class="grp"><div class="gl">酸质</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:88%;background:var(--accent)"></div></div><div class="gv">高</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:28%;background:var(--sky)"></div></div><div class="gv">低</div></div>
+      </div></div>
+      <div class="grp"><div class="gl">醇厚度</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:38%;background:var(--accent)"></div></div><div class="gv">轻</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:86%;background:var(--sky)"></div></div><div class="gv">重</div></div>
+      </div></div>
+      <div class="grp"><div class="gl">花果香</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:82%;background:var(--accent)"></div></div><div class="gv">明显</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:30%;background:var(--sky)"></div></div><div class="gv">弱</div></div>
+      </div></div>
+    </div>
+    <div class="tl">活泼手账 Notebook</div><div class="pg">7</div>
+  </section>
+
+  <!-- 8 尾页 -->
+  <section class="nb closing" data-label="尾页">
+    <div class="frame">
+      <div class="eye">✨ 下一杯，从手冲开始</div>
+      <h2>去冲一杯<br><span class="a">属于你的</span>咖啡</h2>
+      <div class="btn">开始第一杯 →</div>
+      <div class="meta">阿亮 / 风味实验室 · joynik34@gmail.com</div>
+    </div>
+    <div class="tl">活泼手账 Notebook</div><div class="pg">8</div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+</body>
+</html>

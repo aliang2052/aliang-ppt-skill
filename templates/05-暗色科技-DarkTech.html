@@ -1,0 +1,270 @@
+<!--
+═══ aliang-ppt 模板 05 · 暗色科技 DarkTech ═══
+气质: Linear/Vercel——纯黑点阵、紫青渐变辉光、等宽标签、卡片边框
+适用: 技术分享 / SaaS 产品 / 开发者内容 / 数据汇报
+锁死配色(禁改): 底#0A0A0C 面#15151B 墨#ECECF1 紫#8B7FF5 青#5ED3F5
+字体: Noto Sans SC + Archivo / JetBrains Mono(标签与数字)
+八件套: 封面.dt.cover / 目录.dt.toc(卡片) / 章节.dt.section(渐变大数字) / 内容.dt.content(卡片)
+        数据.dt.data(渐变巨数) / 金句.dt.quote / 图表.dt.chart / 尾页.dt.closing(发光按钮)
+契约: --accent 主色 · --paper 背景 · --ink/--muted/--faint 文字 · --surface 卡片底 · --d 密度
+注: 辉光 .glow 与渐变里的固定紫色为风格签名,改 --accent 时它们不联动(预期行为)
+使用: 复制整份文件 → 替换全部示意内容(咖啡课为占位) → deck-stage.js 拷到同目录
+     → </body> 前注入 assets/tweaks-panel.html
+-->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗色科技 Dark Tech · 八件套模板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#000;font-family:"Noto Sans SC",sans-serif}
+deck-stage:not(:defined){visibility:hidden}
+
+/* ====== 暗色科技 Dark Tech · 锁死配色 ======
+   底 #0A0A0C / 面 #15151B / 墨 #ECECF1 / 次 #8A8A99 / 弱 #46464F
+   强调 紫罗兰 #8B7FF5 / 副强调 青 #5ED3F5（固定）/ 细线 rgba(255,255,255,.08)
+   字体：Noto Sans SC + Archivo + JetBrains Mono(标签)
+   参照：Linear / Vercel — 暗底、点阵、辉光、单强调克制
+   ========================================== */
+.dt{
+  --paper:#0A0A0C;--surface:#15151B;--ink:#ECECF1;--muted:#8A8A99;--faint:#46464F;
+  --accent:#8B7FF5;--accent2:#5ED3F5;--hair:rgba(255,255,255,.08);--hair2:rgba(255,255,255,.05);
+  --cn:"Noto Sans SC",sans-serif;--lat:"Archivo",sans-serif;--mono:"JetBrains Mono",monospace;
+  background:var(--paper);color:var(--ink);
+}
+.dt .frame{position:absolute;inset:0;padding:calc(104px*var(--d,1)) calc(128px*var(--d,1));overflow:hidden}
+.dt .frame::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:30px 30px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 20%,transparent 75%)}
+.dt .frame>*{position:relative;z-index:1}
+.dt .glow{position:absolute;z-index:0;width:760px;height:760px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(139,127,245,.22),transparent 62%);filter:blur(20px)}
+.dt .eye{font-family:var(--mono);font-size:17px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.dt .eye::before{content:"› ";color:var(--accent2)}
+.dt .tl{position:absolute;left:128px;bottom:60px;font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);z-index:1}
+.dt .pg{position:absolute;right:128px;bottom:60px;font-family:var(--mono);font-size:14px;letter-spacing:.1em;color:var(--faint);z-index:1}
+.dt .ph{background:var(--surface);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;border-radius:14px}
+.dt .ph::after{content:"图片占位 · IMAGE";font-family:var(--mono);font-size:15px;letter-spacing:.2em;color:var(--faint)}
+.dt .badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:15px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:9px 18px;background:var(--surface)}
+.dt .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+
+/* 封面 */
+.dt.cover .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.dt.cover .glow{top:8%;left:50%;transform:translateX(-50%)}
+.dt.cover .badge{margin-bottom:46px}
+.dt.cover h1{font-family:var(--cn);font-weight:900;font-size:176px;line-height:.98;letter-spacing:-.03em}
+.dt.cover h1 .a{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dt.cover .sub{font-family:var(--cn);font-weight:300;font-size:40px;color:var(--muted);margin-top:38px}
+.dt.cover .meta{margin-top:72px;font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:var(--faint);display:flex;gap:16px;align-items:center}
+.dt.cover .meta .s{color:var(--hair)}
+
+/* 目录 */
+.dt.toc .frame{display:flex;flex-direction:column;justify-content:center}
+.dt.toc .eye{margin-bottom:18px}
+.dt.toc h2{font-family:var(--cn);font-weight:900;font-size:92px;letter-spacing:-.02em;margin-bottom:54px}
+.dt.toc .list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dt.toc .row{display:flex;align-items:center;gap:26px;padding:26px 30px;background:var(--surface);border:1px solid var(--hair);border-radius:14px}
+.dt.toc .n{font-family:var(--mono);font-weight:700;font-size:26px;color:var(--accent);flex:none}
+.dt.toc .t{font-family:var(--cn);font-weight:500;font-size:34px}
+
+/* 章节 */
+.dt.section .frame{display:flex;flex-direction:column;justify-content:center}
+.dt.section .glow{top:50%;left:14%;transform:translateY(-50%)}
+.dt.section .big{font-family:var(--lat);font-weight:900;font-size:340px;line-height:.82;letter-spacing:-.04em;
+  background:linear-gradient(150deg,var(--accent) 30%,var(--faint));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dt.section h3{font-family:var(--cn);font-weight:900;font-size:106px;letter-spacing:-.02em;margin-top:6px}
+.dt.section .lead{font-family:var(--cn);font-weight:300;font-size:32px;color:var(--muted);margin-top:26px;max-width:28ch}
+
+/* 内容 */
+.dt.content .frame{display:flex;flex-direction:column;justify-content:center}
+.dt.content .eye{margin-bottom:18px}
+.dt.content h3{font-family:var(--cn);font-weight:900;font-size:80px;letter-spacing:-.02em;margin-bottom:56px}
+.dt.content .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dt.content .card{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:42px 38px;position:relative;overflow:hidden}
+.dt.content .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.dt.content .card .n{font-family:var(--mono);font-size:16px;font-weight:500;letter-spacing:.16em;color:var(--accent);margin-bottom:22px}
+.dt.content .card h4{font-family:var(--cn);font-weight:700;font-size:36px;margin-bottom:16px}
+.dt.content .card p{font-family:var(--cn);font-weight:300;font-size:24px;line-height:1.65;color:var(--muted)}
+
+/* 数据 */
+.dt.data .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.dt.data .glow{top:40%;left:50%;transform:translate(-50%,-50%)}
+.dt.data .eye{margin-bottom:36px}
+.dt.data .hero{font-family:var(--lat);font-weight:900;font-size:340px;line-height:.82;letter-spacing:-.05em;
+  background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dt.data .cap{font-family:var(--cn);font-weight:400;font-size:38px;color:var(--muted);margin-top:30px}
+.dt.data .cap b{color:var(--ink);font-weight:700}
+.dt.data .row{display:flex;gap:24px;margin-top:64px}
+.dt.data .it{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:30px 44px;display:flex;flex-direction:column;gap:10px}
+.dt.data .it .v{font-family:var(--lat);font-weight:800;font-size:56px}
+.dt.data .it .v em{font-style:normal;font-size:.42em;color:var(--accent2)}
+.dt.data .it .k{font-family:var(--mono);font-size:16px;letter-spacing:.08em;color:var(--muted)}
+
+/* 引用 */
+.dt.quote .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(104px*var(--d,1)) calc(200px*var(--d,1))}
+.dt.quote .glow{top:50%;left:50%;transform:translate(-50%,-50%)}
+.dt.quote blockquote{font-family:var(--cn);font-weight:500;font-size:88px;line-height:1.34}
+.dt.quote blockquote .a{color:var(--accent)}
+.dt.quote cite{font-family:var(--mono);font-style:normal;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:54px}
+
+/* 图表对比 */
+.dt.chart .frame{display:flex;flex-direction:column;justify-content:center}
+.dt.chart .eye{margin-bottom:18px}
+.dt.chart h3{font-family:var(--cn);font-weight:900;font-size:74px;letter-spacing:-.02em;margin-bottom:12px}
+.dt.chart .sub{font-family:var(--cn);font-weight:300;font-size:27px;color:var(--muted);margin-bottom:54px}
+.dt.chart .legend{display:flex;gap:44px;font-family:var(--mono);font-size:18px;margin-bottom:42px}
+.dt.chart .legend span{display:flex;align-items:center;gap:12px}
+.dt.chart .legend .d{width:16px;height:16px;border-radius:4px}
+.dt.chart .grp{display:flex;align-items:center;gap:28px;margin-bottom:24px}
+.dt.chart .gl{font-family:var(--cn);font-weight:600;font-size:27px;width:140px;flex:none}
+.dt.chart .gbars{flex:1;display:flex;flex-direction:column;gap:11px}
+.dt.chart .gbar{display:flex;align-items:center;gap:20px}
+.dt.chart .track{flex:1;height:26px;background:var(--surface);border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+.dt.chart .fill{height:100%}
+.dt.chart .gv{font-family:var(--mono);font-size:18px;color:var(--muted);width:70px;flex:none}
+
+/* 尾页 */
+.dt.closing .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.dt.closing .glow{bottom:0;left:50%;transform:translateX(-50%)}
+.dt.closing .badge{margin-bottom:42px}
+.dt.closing h2{font-family:var(--cn);font-weight:900;font-size:148px;line-height:1.02;letter-spacing:-.03em}
+.dt.closing h2 .a{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dt.closing .btn{margin-top:60px;display:inline-flex;align-items:center;gap:16px;background:var(--accent);color:#fff;
+  font-family:var(--cn);font-weight:500;font-size:30px;padding:22px 50px;border-radius:12px;box-shadow:0 0 40px rgba(139,127,245,.4)}
+.dt.closing .meta{margin-top:50px;font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:var(--faint);display:flex;gap:16px;align-items:center}
+.dt.closing .meta .s{color:var(--hair)}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 封面 -->
+  <section class="dt cover" data-label="封面">
+    <div class="frame">
+      <div class="glow"></div>
+      <div class="badge"><span class="dot"></span>COFFEE_101 · 第一辑</div>
+      <h1>咖啡<span class="a">品鉴</span>入门</h1>
+      <p class="sub">从一杯黑咖啡，喝懂风味的语言。</p>
+      <div class="meta"><span>阿亮 / 风味实验室</span><span class="s">/</span><span>2025</span></div>
+    </div>
+    <div class="tl">暗色科技 Dark Tech</div>
+  </section>
+
+  <!-- 2 目录 -->
+  <section class="dt toc" data-label="目录">
+    <div class="frame">
+      <div class="eye">cat agenda</div>
+      <h2>本辑六课</h2>
+      <div class="list">
+        <div class="row"><span class="n">01</span><span class="t">认识风味轮</span></div>
+        <div class="row"><span class="n">02</span><span class="t">烘焙度的影响</span></div>
+        <div class="row"><span class="n">03</span><span class="t">研磨与萃取</span></div>
+        <div class="row"><span class="n">04</span><span class="t">水温与比例</span></div>
+        <div class="row"><span class="n">05</span><span class="t">杯测方法</span></div>
+        <div class="row"><span class="n">06</span><span class="t">描述你的风味</span></div>
+      </div>
+    </div>
+    <div class="tl">暗色科技 Dark Tech</div><div class="pg">02</div>
+  </section>
+
+  <!-- 3 章节 -->
+  <section class="dt section" data-label="章节">
+    <div class="frame">
+      <div class="glow"></div>
+      <div class="big">01</div>
+      <h3>风味的来源</h3>
+      <p class="lead">同一颗豆子，为什么能尝出花香、果酸和坚果？</p>
+    </div>
+    <div class="tl">暗色科技 Dark Tech</div><div class="pg">03</div>
+  </section>
+
+  <!-- 4 内容 -->
+  <section class="dt content" data-label="内容">
+    <div class="frame">
+      <div class="eye">第一课 · 风味的来源</div>
+      <h3>风味从哪里来</h3>
+      <div class="cols">
+        <div class="card"><div class="n">01 / 产地</div><h4>产地与品种</h4><p>海拔、纬度与树种，奠定酸质和香气的基调。</p></div>
+        <div class="card"><div class="n">02 / 处理</div><h4>处理法</h4><p>水洗明亮，日晒果香浓郁，蜜处理介于两者之间。</p></div>
+        <div class="card"><div class="n">03 / 烘焙</div><h4>烘焙度</h4><p>从浅到深，把生豆潜力转译成可品尝的味道。</p></div>
+      </div>
+    </div>
+    <div class="tl">暗色科技 Dark Tech</div><div class="pg">04</div>
+  </section>
+
+  <!-- 5 数据 -->
+  <section class="dt data" data-label="数据">
+    <div class="frame">
+      <div class="glow"></div>
+      <div class="eye">手冲黄金参数</div>
+      <div class="hero">1:15</div>
+      <p class="cap">理想<b>粉水比</b> · 15 克咖啡粉配 225 克水</p>
+      <div class="row">
+        <div class="it"><span class="v">92–96<em>°C</em></span><span class="k">水温</span></div>
+        <div class="it"><span class="v">18–22<em>%</em></span><span class="k">萃取率</span></div>
+        <div class="it"><span class="v">2:30</span><span class="k">总时长 / 分钟</span></div>
+      </div>
+    </div>
+    <div class="tl">数据 · SCA 标准</div><div class="pg">05</div>
+  </section>
+
+  <!-- 6 引用 -->
+  <section class="dt quote" data-label="引用">
+    <div class="frame">
+      <div class="glow"></div>
+      <blockquote>好咖啡不是<span class="a">苦</span>的，<br>而是<span class="a">有层次</span>的。</blockquote>
+      <cite>风味实验室 · 第一课</cite>
+    </div>
+    <div class="tl">暗色科技 Dark Tech</div><div class="pg">06</div>
+  </section>
+
+  <!-- 7 图表对比 -->
+  <section class="dt chart" data-label="图表">
+    <div class="frame">
+      <div class="eye">浅烘 vs 深烘</div>
+      <h3>烘焙度怎么选</h3>
+      <p class="sub">同一支豆子，两种烘焙度的风味取向。</p>
+      <div class="legend">
+        <span><span class="d" style="background:var(--accent)"></span>浅烘 Light</span>
+        <span><span class="d" style="background:var(--accent2)"></span>深烘 Dark</span>
+      </div>
+      <div class="grp"><div class="gl">酸质</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:88%;background:var(--accent)"></div></div><div class="gv">高</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:28%;background:var(--accent2)"></div></div><div class="gv">低</div></div>
+      </div></div>
+      <div class="grp"><div class="gl">醇厚度</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:38%;background:var(--accent)"></div></div><div class="gv">轻</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:86%;background:var(--accent2)"></div></div><div class="gv">重</div></div>
+      </div></div>
+      <div class="grp"><div class="gl">花果香</div><div class="gbars">
+        <div class="gbar"><div class="track"><div class="fill" style="width:82%;background:var(--accent)"></div></div><div class="gv">明显</div></div>
+        <div class="gbar"><div class="track"><div class="fill" style="width:30%;background:var(--accent2)"></div></div><div class="gv">弱</div></div>
+      </div></div>
+    </div>
+    <div class="tl">暗色科技 Dark Tech</div><div class="pg">07</div>
+  </section>
+
+  <!-- 8 尾页 -->
+  <section class="dt closing" data-label="尾页">
+    <div class="frame">
+      <div class="glow"></div>
+      <div class="badge"><span class="dot"></span>READY TO BREW</div>
+      <h2>去冲一杯<br><span class="a">属于你的</span>咖啡</h2>
+      <div class="btn">开始第一杯 →</div>
+      <div class="meta"><span>阿亮 / 风味实验室</span><span class="s">/</span><span>joynik34@gmail.com</span></div>
+    </div>
+    <div class="tl">暗色科技 Dark Tech</div><div class="pg">08</div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+</body>
+</html>
